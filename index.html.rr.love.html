@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezaul & Risfa | A Love Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Luxury Love Theme Palette --- */
+        :root {
+            --bg-blush: #fdf8f7;
+            --love-crimson: #901a1e;
+            --romantic-rose: #d37b79;
+            --deep-velvet: #2a1213;
+            --sparkle-gold: #dfba6b;
+            --white: #ffffff;
+            --shadow-soft: rgba(144, 26, 30, 0.06);
+            --transition-elegant: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-blush);
+            color: var(--deep-velvet);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+        }
+
+        /* --- Custom Keyframe Animations --- */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.03); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.03); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes heartTrail {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            100% { transform: translate(-50%, -100%) scale(0.4); opacity: 0; }
+        }
+
+        /* --- Interactive Sparkle Canvas --- */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* --- Scroll Animation Classes --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition-elegant);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            padding: 40px 10%;
+            display: flex;
+            justify-content: center;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 2rem;
+            letter-spacing: 4px;
+            color: var(--deep-velvet);
+            font-weight: 300;
+        }
+
+        .logo span {
+            color: var(--love-crimson);
+            animation: heartbeat 2.5s infinite;
+            display: inline-block;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(253,248,247,0.7), var(--bg-blush)), 
+                        url('together.jpg.jpeg') no-repeat center center/cover;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            color: var(--deep-velvet);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--love-crimson);
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .hero-content p {
+            font-size: 0.85rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--romantic-rose);
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        .divider-heart {
+            font-size: 1.5rem;
+            color: var(--sparkle-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .divider-heart::before, .divider-heart::after {
+            content: '';
+            width: 50px;
+            height: 1px;
+            background-color: var(--sparkle-gold);
+        }
+
+        /* --- Couple Section --- */
+        .couple-section {
+            padding: 140px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 100px;
+            color: var(--deep-velvet);
+        }
+
+        .couple-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+        }
+
+        .profile-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 8px;
+            box-shadow: 0 30px 60px var(--shadow-soft);
+            text-align: center;
+            transition: var(--transition-elegant);
+            border: 1px solid rgba(211, 123, 121, 0.1);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 80px rgba(144, 26, 30, 0.12);
+            border-color: var(--romantic-rose);
+        }
+
+        .image-frame {
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 35px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: var(--transition-elegant);
+        }
+
+        .profile-card:hover .image-frame {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(144, 26, 30, 0.2);
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Perfect alignment rule customized for Risfa's stunning portrait */
+        .risfa-frame img {
+            object-position: center top;
+            transform: scale(1.02);
+        }
+
+        .profile-card h3 {
+            font-size: 2.6rem;
+            margin-bottom: 8px;
+            color: var(--deep-velvet);
+        }
+
+        .profile-card .relationship-title {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--love-crimson);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .profile-card p {
+            font-size: 1rem;
+            color: #5a4b4c;
+            max-width: 340px;
+            margin: 0 auto;
+            font-weight: 200;
+        }
+
+        /* --- Featured Showcase --- */
+        .showcase-banner {
+            padding: 140px 10%;
+            background: linear-gradient(135deg, #fbf2f0 0%, #f5e3e0 100%);
+            text-align: center;
+        }
+
+        .showcase-banner p {
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: var(--love-crimson);
+            font-weight: 600;
+        }
+
+        .masterpiece-frame {
+            max-width: 900px;
+            height: 550px;
+            margin: 50px auto 0;
+            background: var(--white);
+            padding: 20px;
+            box-shadow: 0 40px 90px rgba(42, 18, 19, 0.1);
+            border-radius: 8px;
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .masterpiece-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: var(--deep-velvet);
+            color: var(--bg-blush);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+
+        footer .heart-icon {
+            color: var(--love-crimson);
+            display: inline-block;
+            animation: heartbeat 1.4s infinite;
+            margin: 0 4px;
+        }
+
+        /* --- Responsive Structure --- */
+        @media (max-width: 900px) {
+            .hero-content h1 { font-size: 3.2rem; }
+            .couple-grid { grid-template-columns: 1fr; gap: 60px; }
+            .masterpiece-frame { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sparkle-canvas"></div>
+
+    <nav>
+        <div class="logo">R<span>♥</span>R</div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Our Forever Beginning</p>
+            <h1>Rezaul Karim Dinaj <br><span>&</span><br> Risfa Faria Tuli</h1>
+            <div class="divider-heart">♥</div>
+        </div>
+    </section>
+
+    <section class="couple-section">
+        <h2 class="section-title reveal">The Lovers</h2>
+        
+        <div class="couple-grid">
+            <div class="profile-card reveal">
+                <div class="image-frame">
+                    <img src="rezaul.jpg.jpeg" alt="Rezaul Karim Dinaj">
+                </div>
+                <h3>Rezaul Karim Dinaj</h3>
+                <div class="relationship-title">His Devotion</div>
+                <p>Bound by love, charting a legacy, and completely committed to sheltering our shared dreams.</p>
+            </div>
+
+            <div class="profile-card reveal">
+                <div class="image-frame risfa-frame">
+                    <img src="risfa.jpg..jpeg" alt="Risfa Faria Tuli">
+                </div>
+                <h3>Risfa Faria Tuli</h3>
+                <div class="relationship-title">Her Grace</div>
+                <p>Bringing ultimate light, absolute elegance, and warmth that fills every corner of our souls.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase-banner reveal">
+        <h2 class="serif" style="font-size: 3rem;">Boundless Together</h2>
+        <p>A Lifetime of Moments</p>
+        
+        <div class="masterpiece-frame">
+            <img src="together.jpg.jpeg" alt="Rezaul and Risfa Together">
+        </div>
+    </section>
+
+    <footer>
+        <p>Crafted with an endless <span class="heart-icon">♥</span> for Rezaul & Risfa</p>
+    </footer>
+
+    <script>
+        // --- Heart Sparkle Engine ---
+        const canvasContainer = document.getElementById('sparkle-canvas');
+
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.15) return; 
+
+            const heart = document.createElement('div');
+            heart.innerHTML = '♥';
+            heart.style.position = 'absolute';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = (e.clientY + window.scrollY) + 'px';
+            heart.style.color = Math.random() > 0.5 ? '#901a1e' : '#d37b79';
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'heartTrail 1s ease-out forwards';
+            
+            canvasContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 1000);
+        });
+
+        // --- Smooth Scroll Elements Activator ---
+        const reveals = document.querySelectorAll('.reveal');
+
+        function revealOnScroll() {
+            for (let i = 0; i < reveals.length; i++) {
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    </script>
+
+</body>
+</html>
